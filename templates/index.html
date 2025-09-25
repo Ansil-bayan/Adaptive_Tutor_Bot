@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive TutorBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Adaptive TutorBot</h1>
+        {% if not subject %}
+        <form action="/" method="post">
+            <label for="subject">Enter a subject to start:</label>
+            <input type="text" id="subject" name="subject" required>
+            <button type="submit" name="select_subject">Start Tutoring</button>
+        </form>
+        {% else %}
+        <h2>Subject: {{ subject }}</h2>
+        <p>Proficiency: {{ user_proficiency }}</p>
+        {% if weak_spots %}
+            <p>Weak Spots: {% for spot, count in weak_spots.items() %}{{ spot }} ({{ count }}){% if not loop.last %}, {% endif %}{% endfor %}</p>
+        {% endif %}
+
+        {% if problem %}
+        <div class="problem-area">
+            <h3>Problem:</h3>
+            <p>{{ problem }}</p>
+        </div>
+        <form action="/" method="post">
+            <input type="hidden" name="current_problem" value="{{ problem }}">
+            <label for="user_answer">Your Answer:</label>
+            <input type="text" id="user_answer" name="user_answer" required>
+            <button type="submit" name="submit_answer">Submit Answer</button>
+        </form>
+
+        <form action="/" method="post">
+            <input type="hidden" name="current_problem" value="{{ problem }}">
+            <label for="concept_struggled_with">Concept (optional for hint):</label>
+            <input type="text" id="concept_struggled_with" name="concept_struggled_with">
+            <button type="submit" name="get_hint">Get Hint/Explanation</button>
+        </form>
+        {% endif %}
+
+        {% if evaluation_result %}
+        <div class="evaluation-area">
+            <h3>Evaluation:</h3>
+            <p>{{ evaluation_result }}</p>
+        </div>
+        {% endif %}
+
+        {% if hint_text %}
+        <div class="hint-area">
+            <h3>Hint/Explanation:</h3>
+            <p>{{ hint_text }}</p>
+        </div>
+        {% endif %}
+        
+        <form action="/" method="post">
+            <button type="submit" name="new_problem">Get New Problem</button>
+        </form>
+
+        {% endif %}
+    </div>
+</body>
+</html>

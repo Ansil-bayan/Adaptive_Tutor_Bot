@@ -1,0 +1,150 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    background-color: #0d1117; /* Dark background inspired by Next.js/GitHub dark mode */
+    color: #e6edf3; /* Light text color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.container {
+    background-color: #161b22; /* Slightly lighter dark background for container */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* More prominent shadow */
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    border: 1px solid #30363d; /* Subtle border */
+}
+
+h1 {
+    color: #58a6ff; /* Next.js blue accent color */
+    margin-bottom: 25px;
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+h2 {
+    color: #79c0ff; /* Lighter blue for secondary headings */
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 1.8em;
+}
+
+h3 {
+    color: #a7d3ff; /* Even lighter blue */
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+p {
+    font-size: 1.05em;
+    color: #c9d1d9;
+}
+
+form {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #c9d1d9;
+}
+
+input[type="text"] {
+    width: calc(100% - 24px); /* Adjusting for padding and border */
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    font-size: 1em;
+    background-color: #0d1117; /* Dark input background */
+    color: #e6edf3;
+}
+
+input[type="text"]:focus {
+    border-color: #58a6ff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.3); /* Focus glow */
+}
+
+button {
+    background-color: #238636; /* GitHub-like green for primary actions */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: #2ea043; /* Darker green on hover */
+    transform: translateY(-2px);
+}
+
+button[name="get_hint"] {
+    background-color: #a7d3ff; /* Blue for hint button */
+    color: #0d1117;
+}
+
+button[name="get_hint"]:hover {
+    background-color: #8bb7ff;
+    transform: translateY(-2px);
+}
+
+button[name="new_problem"] {
+    background-color: #6e7681; /* Grey for new problem */
+    color: white;
+}
+
+button[name="new_problem"]:hover {
+    background-color: #8b949e;
+    transform: translateY(-2px);
+}
+
+.problem-area, .evaluation-area, .hint-area {
+    background-color: #0d1117; /* Darker area background */
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 25px;
+    text-align: left;
+    border: 1px solid #30363d;
+}
+
+.problem-area p, .evaluation-area p, .hint-area p {
+    font-size: 1.05em;
+    line-height: 1.7;
+    color: #c9d1d9;
+}
+
+.evaluation-area h3, .hint-area h3 {
+    color: #79c0ff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 0.95em;
+    }
+}
